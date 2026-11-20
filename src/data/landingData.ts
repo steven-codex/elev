@@ -573,14 +573,14 @@ export const ROI = {
 };
 
 export const ENGAGEMENT = {
-  eyebrow: { en: 'Engagement', id: 'Kerja sama' },
+  eyebrow: { en: 'Pricing', id: 'Harga' },
   heading: {
     lead: { en: 'Start small.', id: 'Mulai kecil.' },
     accent: { en: 'Grow when it pays off.', id: 'Kembangkan saat hasilnya terbukti.' },
   },
   sub: {
-    en: 'Every engagement starts with a free audit and a fixed scope.',
-    id: 'Setiap kerja sama dimulai dengan audit gratis dan cakupan yang disepakati.',
+    en: 'Every project starts with a free audit and a fixed scope.',
+    id: 'Setiap proyek dimulai dengan audit gratis dan cakupan yang disepakati.',
   },
   build: {
     name: { en: 'Build', id: 'Build' },

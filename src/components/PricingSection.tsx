@@ -205,7 +205,7 @@ export default function PricingSection() {
 
   return (
     <section
-      id="engagement"
+      id="pricing"
       className="py-20 sm:py-28 lg:py-32 bg-[#020204] text-white border-y border-white/[0.08] relative overflow-hidden"
     >
       {/* Focused stage spotlight behind the fanned cards */}
