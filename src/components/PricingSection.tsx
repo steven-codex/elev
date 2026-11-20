@@ -1,229 +1,270 @@
-import { AnimatePresence, motion } from 'motion/react';
-import { Check, ArrowRight } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { Reveal, StaggerGroup } from '../motion';
 import { useLang } from '../i18n';
 import { ENGAGEMENT, SITE } from '../data/landingData';
+
+interface TierConfig {
+  id: 'audit' | 'build' | 'grow';
+  name: string;
+  price: string;
+  unit: string;
+  body: string;
+  cta: string;
+  href: string;
+  features: { en: string; id: string }[];
+  footer: string;
+  ribbon?: string;
+  tiltClass: string;
+  edgeVignette?: 'left' | 'right';
+  featured?: boolean;
+}
+
+/** Three slanted ascending bars inside a soft electric-blue badge, matching the header and card pills. */
+function PlanBadgeMark({ className = 'w-6 h-6' }: { className?: string }) {
+  return (
+    <span
+      className={`${className} rounded-full bg-gradient-to-br from-[#60A5FA] via-[#2563EB] to-[#0047D6] shadow-[0_2px_10px_rgba(0,85,255,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] flex items-center justify-center shrink-0`}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 text-white" fill="currentColor">
+        <rect x="2.6" y="7.5" width="2.2" height="5.2" rx="1" transform="skewX(-16)" />
+        <rect x="6.4" y="5.1" width="2.2" height="7.6" rx="1" transform="skewX(-16)" />
+        <rect x="10.2" y="2.8" width="2.2" height="9.9" rx="1" transform="skewX(-16)" />
+      </svg>
+    </span>
+  );
+}
+
+function EngagementCard({ tier }: { tier: TierConfig }) {
+  const { t } = useLang();
+  const isFeatured = !!tier.featured;
+
+  return (
+    <article
+      className={[
+        'relative rounded-lg overflow-hidden flex flex-col justify-between p-6 sm:p-7 w-full max-w-[400px] lg:max-w-none',
+        'transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:transform-none',
+        isFeatured
+          ? 'lg:w-[376px] xl:w-[392px] lg:z-20 border border-white/[0.16] shadow-[0_28px_84px_rgba(0,85,255,0.26),0_8px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]'
+          : 'lg:w-[344px] xl:w-[360px] lg:z-10 border border-white/[0.09] shadow-[0_20px_56px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] lg:hover:rotate-0 lg:hover:translate-y-0 lg:hover:z-30 lg:hover:border-white/[0.18] lg:focus-within:rotate-0 lg:focus-within:translate-y-0 lg:focus-within:z-30',
+        tier.tiltClass,
+      ].join(' ')}
+      style={{
+        background: isFeatured
+          ? 'linear-gradient(180deg, #0D121D 0%, #090C12 48%, #0B1630 100%)'
+          : 'linear-gradient(180deg, #0B0D12 0%, #08090C 65%, #0A0D14 100%)',
+      }}
+    >
+      {/* Top-right corner specular light flare behind ribbon on featured card */}
+      {isFeatured && (
+        <div
+          className="pointer-events-none absolute -top-10 -right-10 w-44 h-44 rounded-full bg-[radial-gradient(circle,rgba(219,234,254,0.34)_0%,rgba(59,130,246,0.18)_42%,transparent_72%)] blur-md"
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Subtle outer-edge fade on tilted side cards so they recede behind the center card */}
+      {tier.edgeVignette && (
+        <div
+          className={`pointer-events-none hidden lg:block absolute inset-0 z-10 transition-opacity duration-300 ${
+            tier.edgeVignette === 'left'
+              ? 'bg-gradient-to-r from-[#020204]/70 via-[#020204]/20 to-transparent'
+              : 'bg-gradient-to-l from-[#020204]/70 via-[#020204]/20 to-transparent'
+          }`}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Diagonal corner ribbon on featured card */}
+      {tier.ribbon && (
+        <div
+          className="pointer-events-none select-none absolute top-[22px] -right-[44px] w-[172px] rotate-45 py-1.5 text-center text-[11px] font-medium tracking-tight text-white/95 bg-gradient-to-r from-[#1D4ED8] via-[#0055FF] to-[#2563EB] border-y border-white/25 shadow-[0_6px_20px_rgba(0,85,255,0.5)] z-20"
+          aria-hidden="true"
+        >
+          {tier.ribbon}
+        </div>
+      )}
+
+      <div className="relative z-10">
+        {/* Card top pill badge */}
+        <div className="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full bg-[#111520] border border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+          <PlanBadgeMark className="w-6 h-6" />
+          <h3 className="text-xs font-medium text-white/90 tracking-tight">{tier.name}</h3>
+        </div>
+
+        {/* Timeframe / model headline */}
+        <div className="mt-5 flex items-baseline gap-1.5 flex-wrap">
+          <span className="text-3xl sm:text-[2.25rem] font-semibold text-white tracking-tight tabular-nums leading-none">
+            {tier.price}
+          </span>
+          <span className="text-sm sm:text-base font-normal text-white/45 tracking-tight">
+            {tier.unit}
+          </span>
+        </div>
+
+        {/* Short description */}
+        <p className="mt-3 text-[13px] leading-relaxed text-white/60 text-pretty min-h-[42px]">
+          {tier.body}
+        </p>
+
+        {/* Pill-in-pill CTA button with rounded-square arrow trigger */}
+        <a
+          href={tier.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={[
+            'group/cta mt-5 inline-flex items-center justify-between gap-4 pl-5 pr-1.5 py-1.5 min-h-[46px] rounded-[14px] transition-[border-color,background-color,box-shadow,transform] duration-200 active:scale-[0.96] cursor-pointer',
+            isFeatured
+              ? 'bg-[#090D16]/90 border border-white/[0.16] hover:border-[#3B82F6]/65 shadow-[0_4px_20px_rgba(0,0,0,0.45)]'
+              : 'bg-[#090B10]/90 border border-white/[0.11] hover:border-white/25',
+          ].join(' ')}
+        >
+          <span className="text-[13px] font-medium text-white/90 whitespace-nowrap">
+            {tier.cta}
+          </span>
+          <span
+            className={[
+              'w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 transition-[filter,background-color,transform] duration-200',
+              isFeatured
+                ? 'bg-gradient-to-br from-[#3B82F6] to-[#0055FF] text-white shadow-[0_0_20px_rgba(0,85,255,0.55)] group-hover/cta:brightness-110'
+                : 'bg-[#121620] border border-white/[0.08] text-white/85 group-hover/cta:bg-[#1A2030] group-hover/cta:text-white',
+            ].join(' ')}
+            aria-hidden="true"
+          >
+            <ArrowUpRight className="w-4 h-4 stroke-[2] transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+          </span>
+        </a>
+
+        {/* Inset feature panel */}
+        <div className="mt-6 rounded-md bg-white/[0.03] border border-white/[0.06] p-4 sm:p-5">
+          <ul className="space-y-3">
+            {tier.features.map((feature) => (
+              <li key={feature.en} className="flex items-start gap-2.5 text-[13px] text-white/75 leading-snug">
+                <CheckCircle2 className="w-4 h-4 text-white/70 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{t(feature)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Subtle footer caption */}
+      <p className="relative z-10 mt-4 pt-1 text-[11px] text-white/45 text-center">
+        {tier.footer}
+      </p>
+    </article>
+  );
+}
 
 export default function PricingSection() {
   const { t } = useLang();
   const whatsappHref = SITE.whatsapp(t(SITE.waPrefillDefault));
   const calendlyHref = SITE.calendly;
 
+  const tiers: TierConfig[] = [
+    {
+      id: 'audit',
+      name: t(ENGAGEMENT.audit.name),
+      price: t(ENGAGEMENT.audit.price),
+      unit: t(ENGAGEMENT.audit.unit),
+      body: t(ENGAGEMENT.audit.body),
+      cta: t(ENGAGEMENT.audit.cta),
+      href: calendlyHref,
+      features: ENGAGEMENT.audit.features,
+      footer: t(ENGAGEMENT.audit.footer),
+      tiltClass: 'lg:-rotate-[4.2deg] lg:translate-y-7 lg:origin-bottom-right',
+      edgeVignette: 'left',
+    },
+    {
+      id: 'build',
+      name: t(ENGAGEMENT.build.name),
+      price: t(ENGAGEMENT.build.price),
+      unit: t(ENGAGEMENT.build.unit),
+      body: t(ENGAGEMENT.build.body),
+      cta: t(ENGAGEMENT.build.cta),
+      href: whatsappHref,
+      features: ENGAGEMENT.build.features,
+      footer: t(ENGAGEMENT.build.footer),
+      ribbon: t(ENGAGEMENT.build.ribbon),
+      tiltClass: 'lg:rotate-0',
+      featured: true,
+    },
+    {
+      id: 'grow',
+      name: t(ENGAGEMENT.grow.name),
+      price: t(ENGAGEMENT.grow.price),
+      unit: t(ENGAGEMENT.grow.unit),
+      body: t(ENGAGEMENT.grow.body),
+      cta: t(ENGAGEMENT.grow.cta),
+      href: whatsappHref,
+      features: ENGAGEMENT.grow.features,
+      footer: t(ENGAGEMENT.grow.footer),
+      tiltClass: 'lg:rotate-[4.2deg] lg:translate-y-7 lg:origin-bottom-left',
+      edgeVignette: 'right',
+    },
+  ];
+
   return (
-    <section id="engagement" className="py-16 sm:py-24 lg:py-24 bg-white border-t border-[#E2E8F0] relative overflow-hidden text-ink">
-      {/* Ambient background glows */}
+    <section
+      id="engagement"
+      className="py-20 sm:py-28 lg:py-32 bg-[#020204] text-white border-y border-white/[0.08] relative overflow-hidden"
+    >
+      {/* Central atmospheric electric-blue glow behind the fanned cards */}
       <div
-        className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-[radial-gradient(ellipse_at_center,rgba(0,85,255,0.08)_0%,rgba(147,197,253,0.12)_45%,transparent_75%)] blur-3xl rounded-full"
+        className="pointer-events-none absolute left-1/2 top-[220px] sm:top-[240px] -translate-x-1/2 w-[714px] h-[714px] rounded-full bg-[radial-gradient(circle_at_center,rgba(0,85,255,0.22)_0%,rgba(59,130,246,0.12)_34%,rgba(2,2,4,0)_70%)] blur-2xl"
+        aria-hidden="true"
+      />
+
+      {/* Faint architectural floor lines at the bottom center */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 opacity-35 bg-[linear-gradient(to_right,rgba(96,165,250,0.08)_1px,transparent_1px)] bg-[size:72px_100%]"
+        style={{
+          WebkitMaskImage: 'radial-gradient(ellipse 60% 80% at 50% 100%, black 15%, transparent 75%)',
+          maskImage: 'radial-gradient(ellipse 60% 80% at 50% 100%, black 15%, transparent 75%)',
+        }}
         aria-hidden="true"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 lg:mb-24">
-          <Reveal y={24}>
-            <h2 className="text-h2 lg:text-h2-lg text-ink font-medium text-balance">
+        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 lg:mb-20 flex flex-col items-center">
+          <Reveal y={16}>
+            <div className="inline-flex items-center gap-2 pl-1.5 pr-4 py-1 rounded-full bg-[#0B0E15] border border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+              <PlanBadgeMark className="w-6 h-6" />
+              <span className="text-xs font-medium text-white/85 tracking-tight">
+                {t(ENGAGEMENT.eyebrow)}
+              </span>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} y={24}>
+            <h2 className="mt-6 text-h2 lg:text-h2-lg font-semibold text-white tracking-tight text-balance">
               {t(ENGAGEMENT.heading.lead)}{' '}
-              <span className="font-instrument italic font-normal bg-gradient-to-r from-[#418AC1] to-[#506DFD] bg-clip-text text-transparent inline-block pr-1">
+              <span className="font-instrument italic font-normal bg-gradient-to-r from-[#93C5FD] via-[#60A5FA] to-[#3B82F6] bg-clip-text text-transparent inline-block pr-1">
                 {t(ENGAGEMENT.heading.accent)}
               </span>
             </h2>
           </Reveal>
 
-          <Reveal delay={0.12} y={16}>
-            <p className="mt-4 text-lead text-ink-secondary max-w-[62ch] text-pretty mx-auto">
+          <Reveal delay={0.14} y={16}>
+            <p className="mt-4 text-lead text-white/60 max-w-[58ch] text-pretty mx-auto">
               {t(ENGAGEMENT.sub)}
             </p>
           </Reveal>
         </div>
 
-        {/* 2-Card Clean Pricing Grid with Cinematic Stagger Curtain */}
+        {/* 3-Card Fanned Showcase */}
         <StaggerGroup
-          stagger={0.16}
-          y={32}
+          stagger={0.12}
+          y={28}
           blur={6}
-          startScale={0.965}
-          className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8 items-stretch max-w-4xl mx-auto mb-16"
+          startScale={0.97}
+          className="flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-6 lg:gap-0 lg:-space-x-4 xl:-space-x-5 pt-2 pb-6 lg:pb-12"
         >
-
-          {/* CARD 1: Build */}
-          <div className="relative rounded-[32px] bg-white border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between overflow-hidden shadow-[0_16px_48px_rgba(0,35,102,0.05),0_2px_8px_rgba(0,0,0,0.02)] transition-[border-color,box-shadow,transform] duration-300 hover:border-slate-300 hover:shadow-[0_24px_56px_rgba(0,35,102,0.08)] group">
-            <div>
-              {/* Header */}
-              <div className="flex items-center justify-between">
-                <h3 className="text-h3 font-medium text-ink">
-                  {t(ENGAGEMENT.build.name)}
-                </h3>
-                <span className="text-label font-medium uppercase text-ink-tertiary bg-slate-100 border border-slate-200/80 px-2.5 py-0.5 rounded-full">
-                  {t(ENGAGEMENT.build.badge)}
-                </span>
-              </div>
-
-              {/* Price */}
-              <div className="flex items-baseline gap-2 mt-4 flex-wrap">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key="build-price"
-                    initial={{ opacity: 0, y: -6, filter: 'blur(2px)' }}
-                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    exit={{ opacity: 0, y: 6, filter: 'blur(2px)' }}
-                    transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-                    className="text-5xl sm:text-6xl font-semibold text-ink tracking-tight tabular-nums font-sans leading-none"
-                  >
-                    {t(ENGAGEMENT.build.price)}
-                  </motion.span>
-                </AnimatePresence>
-                <span className="text-base sm:text-lg font-normal text-ink-tertiary">
-                  {t(ENGAGEMENT.build.unit)}
-                </span>
-              </div>
-
-              {/* Tagline */}
-              <p className="text-sm text-ink-tertiary mt-4 leading-relaxed font-normal min-h-[44px]">
-                {t(ENGAGEMENT.build.body)}
-              </p>
-
-              {/* CTA Button */}
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-center w-full mt-7 py-3.5 px-6 rounded-full bg-gradient-to-r from-[#2F6BEA] to-[#0055FF] hover:brightness-105 text-white font-medium text-sm sm:text-base tracking-tight shadow-[0_8px_24px_rgba(0,85,255,0.24)] hover:shadow-[0_12px_28px_rgba(0,85,255,0.36)] transition-[filter,box-shadow,transform] duration-160 active:scale-[0.96] cursor-pointer"
-              >
-                {t(ENGAGEMENT.build.cta)}
-              </a>
-
-              {/* Subtext under button */}
-              <p className="text-caption text-ink-tertiary text-center mt-2.5">
-                {t(ENGAGEMENT.build.note)}
-              </p>
-
-              {/* Feature List */}
-              <div className="mt-8 pt-7 border-t border-slate-100">
-                <p className="text-sm font-normal text-ink mb-4">
-                  {t(ENGAGEMENT.build.includesHeading)}
-                </p>
-                <ul className="space-y-3.5">
-                  {ENGAGEMENT.build.features.map((feature) => (
-                    <li key={feature.en} className="flex items-center gap-3 text-sm text-ink-secondary font-normal leading-relaxed">
-                      <div className="w-5 h-5 rounded-full bg-blue-50 text-accent flex items-center justify-center shrink-0">
-                        <Check className="w-3 h-3 stroke-[1.75]" />
-                      </div>
-                      <span>{t(feature)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="mt-8 pt-4 border-t border-slate-100 text-xs font-normal text-ink-tertiary text-center">
-              {t(ENGAGEMENT.build.footer)}
-            </div>
-          </div>
-
-          {/* CARD 2: Grow (highlighted) */}
-          <div className="relative rounded-[32px] bg-white border-2 border-[#0055FF] p-8 sm:p-10 flex flex-col justify-between overflow-hidden shadow-[0_20px_60px_rgba(0,85,255,0.12),0_4px_16px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow,transform] duration-300 hover:shadow-[0_28px_72px_rgba(0,85,255,0.18)] group md:-translate-y-1">
-            {/* Top-Right Soft Aurora Glow (Light Adaptation of Reference Glow) */}
-            <div
-              className="pointer-events-none absolute -top-16 -right-16 w-80 h-80 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,85,255,0.09)_0%,rgba(168,85,247,0.05)_42%,transparent_72%)] blur-2xl transition-opacity duration-500 opacity-90 group-hover:opacity-100"
-              aria-hidden="true"
-            />
-
-            <div>
-              {/* Header */}
-              <div className="flex items-center justify-between relative z-10">
-                <h3 className="text-h3 font-medium text-ink">
-                  {t(ENGAGEMENT.grow.name)}
-                </h3>
-                <span className="text-label font-medium uppercase text-accent bg-blue-50 border border-blue-200/60 px-2.5 py-0.5 rounded-full">
-                  {t(ENGAGEMENT.grow.badge)}
-                </span>
-              </div>
-
-              {/* Price */}
-              <div className="flex items-baseline gap-2 mt-4 flex-wrap relative z-10">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key="grow-price"
-                    initial={{ opacity: 0, y: -6, filter: 'blur(2px)' }}
-                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    exit={{ opacity: 0, y: 6, filter: 'blur(2px)' }}
-                    transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-                    className="text-5xl sm:text-6xl font-semibold text-ink tracking-tight tabular-nums font-sans leading-none"
-                  >
-                    {t(ENGAGEMENT.grow.price)}
-                  </motion.span>
-                </AnimatePresence>
-                <span className="text-base sm:text-lg font-normal text-ink-tertiary">
-                  {t(ENGAGEMENT.grow.unit)}
-                </span>
-              </div>
-
-              {/* Tagline */}
-              <p className="text-sm text-ink-tertiary mt-4 leading-relaxed font-normal min-h-[44px] relative z-10">
-                {t(ENGAGEMENT.grow.body)}
-              </p>
-
-              {/* CTA Button */}
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-center w-full mt-7 py-3.5 px-6 rounded-full bg-gradient-to-r from-[#2F6BEA] to-[#0055FF] hover:brightness-105 text-white font-medium text-sm sm:text-base tracking-tight shadow-[0_8px_24px_rgba(0,85,255,0.28)] hover:shadow-[0_12px_28px_rgba(0,85,255,0.4)] transition-[filter,box-shadow,transform] duration-160 active:scale-[0.96] cursor-pointer relative z-10"
-              >
-                {t(ENGAGEMENT.grow.cta)}
-              </a>
-
-              {/* Subtext under button */}
-              <p className="text-caption text-ink-tertiary text-center mt-2.5 relative z-10">
-                {t(ENGAGEMENT.grow.note)}
-              </p>
-
-              {/* Feature List */}
-              <div className="mt-8 pt-7 border-t border-slate-100 relative z-10">
-                <p className="text-sm font-normal text-ink mb-4">
-                  {t(ENGAGEMENT.grow.includesHeading)}
-                </p>
-                <ul className="space-y-3.5">
-                  {ENGAGEMENT.grow.features.map((feature) => (
-                    <li key={feature.en} className="flex items-center gap-3 text-sm text-ink-secondary font-normal leading-relaxed">
-                      <div className="w-5 h-5 rounded-full bg-blue-50 text-accent flex items-center justify-center shrink-0">
-                        <Check className="w-3 h-3 stroke-[1.75]" />
-                      </div>
-                      <span>{t(feature)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="mt-8 pt-4 border-t border-slate-100 text-xs font-normal text-ink-tertiary text-center relative z-10">
-              {t(ENGAGEMENT.grow.footer)}
-            </div>
-          </div>
-
+          {tiers.map((tier) => (
+            <EngagementCard key={tier.id} tier={tier} />
+          ))}
         </StaggerGroup>
-
-        {/* Audit row: quiet full-width line, text left and action right */}
-        <Reveal y={20} className="w-full mt-16 sm:mt-20 lg:mt-24">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-y border-slate-200/80 text-center sm:text-left">
-            <div>
-              <h4 className="text-sm font-medium text-ink">{t(ENGAGEMENT.audit.title)}</h4>
-              <p className="text-body-sm text-ink-tertiary mt-0.5">{t(ENGAGEMENT.audit.body)}</p>
-            </div>
-
-            <a
-              href={calendlyHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-11 px-5 rounded-full bg-slate-100 hover:bg-slate-200 text-ink text-sm font-medium border border-slate-200 transition-colors shrink-0 active:scale-[0.96] cursor-pointer inline-flex items-center gap-1.5"
-            >
-              <span>{t(ENGAGEMENT.audit.cta)}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </Reveal>
-
       </div>
     </section>
   );

@@ -573,6 +573,7 @@ export const ROI = {
 };
 
 export const ENGAGEMENT = {
+  eyebrow: { en: 'Engagement', id: 'Kerja sama' },
   heading: {
     lead: { en: 'Start small.', id: 'Mulai kecil.' },
     accent: { en: 'Grow when it pays off.', id: 'Kembangkan saat hasilnya terbukti.' },
@@ -584,11 +585,12 @@ export const ENGAGEMENT = {
   build: {
     name: { en: 'Build', id: 'Build' },
     badge: { en: 'Project', id: 'Proyek' },
+    ribbon: { en: 'Fixed scope', id: 'Cakupan tetap' },
     price: { en: '2–4 weeks', id: '2–4 minggu' },
-    unit: { en: 'per project', id: 'per proyek' },
+    unit: { en: '/ project', id: '/ proyek' },
     body: {
-      en: 'A scoped project with clear milestones, usually live in 2–4 weeks. Fixed scope agreed before we start.',
-      id: 'Proyek dengan cakupan dan milestone jelas, umumnya live dalam 2–4 minggu. Cakupan disepakati sebelum mulai.',
+      en: 'A scoped project with clear milestones, fixed scope agreed before we start.',
+      id: 'Proyek dengan cakupan dan milestone jelas, disepakati sebelum kami mulai.',
     },
     note: { en: 'Fixed scope · Milestones', id: 'Cakupan tetap · Milestone' },
     cta: { en: 'Discuss a project', id: 'Diskusikan proyek' },
@@ -607,10 +609,10 @@ export const ENGAGEMENT = {
     name: { en: 'Grow', id: 'Grow' },
     badge: { en: 'Ongoing', id: 'Berkelanjutan' }, // Q2 resolved: "Most chosen" is unverified
     price: { en: 'Monthly', id: 'Bulanan' },
-    unit: { en: 'retainer', id: 'retainer' },
+    unit: { en: '/ retainer', id: '/ retainer' },
     body: {
       en: 'Monitoring, fixes and new flows each month as your business changes.',
-      id: 'Pemantauan, perbaikan, dan alur baru setiap bulan seiring bisnis Anda berubah.',
+      id: 'Pemantauan, perbaikan, dan alur baru setiap bulan seiring bisnis berubah.',
     },
     note: { en: 'Cancel anytime', id: 'Bisa berhenti kapan saja' },
     cta: { en: 'Ask about retainers', id: 'Tanya soal retainer' },
@@ -628,12 +630,23 @@ export const ENGAGEMENT = {
   audit: {
     name: { en: 'Audit', id: 'Audit' },
     badge: { en: 'Free', id: 'Gratis' },
+    price: { en: 'Free', id: 'Gratis' },
+    unit: { en: '/ 30 min', id: '/ 30 mnt' },
     title: { en: 'Not sure where to start?', id: 'Belum tahu mulai dari mana?' },
     body: {
-      en: "30-minute call. We map your bottlenecks and tell you what's worth automating, even if it's not us who builds it.",
-      id: 'Sesi 30 menit. Kami petakan hambatan Anda dan tunjukkan apa yang layak diotomasi, meski bukan kami yang membangunnya.',
+      en: "30-minute call. We map your bottlenecks and tell you what's worth automating.",
+      id: 'Sesi 30 menit. Kami petakan hambatan Anda dan tunjukkan yang layak diotomasi.',
     },
     cta: { en: 'Book a free audit', id: 'Jadwalkan audit gratis' },
+    features: [
+      { en: '30-minute call with an engineer', id: 'Sesi 30 menit langsung dengan engineer' },
+      { en: 'Map your biggest process bottlenecks', id: 'Petakan hambatan proses paling besar' },
+      { en: 'Rank workflows worth automating', id: 'Urutkan alur yang paling layak diotomasi' },
+      { en: 'Pick the right stack and approach', id: 'Pilih pendekatan dan tools yang tepat' },
+      { en: 'Clear scope, timeline and estimate', id: 'Cakupan, estimasi waktu, dan biaya jelas' },
+      { en: 'Zero obligation to build with us', id: 'Tanpa kewajiban lanjut bersama kami' },
+    ],
+    footer: { en: 'NDA on request · 30 minutes', id: 'NDA bila diperlukan · 30 menit' },
   },
 };
 
