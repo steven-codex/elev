@@ -594,6 +594,10 @@ export const ENGAGEMENT = {
     },
     note: { en: 'Fixed scope · Milestones', id: 'Cakupan tetap · Milestone' },
     cta: { en: 'Discuss a project', id: 'Diskusikan proyek' },
+    waPrefill: {
+      en: "Hi Newseed, I'd like to discuss a Build project.",
+      id: 'Halo Newseed, saya ingin mendiskusikan proyek Build.',
+    },
     includesHeading: { en: 'Includes:', id: 'Termasuk:' },
     features: [
       { en: 'Process audit and solution design', id: 'Audit proses dan desain solusi' },
@@ -616,6 +620,10 @@ export const ENGAGEMENT = {
     },
     note: { en: 'Cancel anytime', id: 'Bisa berhenti kapan saja' },
     cta: { en: 'Ask about retainers', id: 'Tanya soal retainer' },
+    waPrefill: {
+      en: "Hi Newseed, I'd like to ask about a Grow retainer.",
+      id: 'Halo Newseed, saya ingin bertanya soal retainer Grow.',
+    },
     includesHeading: { en: 'Build, plus:', id: 'Build, ditambah:' },
     features: [
       { en: 'Monitoring and error alerts', id: 'Pemantauan dan notifikasi error' },
@@ -643,7 +651,7 @@ export const ENGAGEMENT = {
       { en: 'Map your biggest process bottlenecks', id: 'Petakan hambatan proses paling besar' },
       { en: 'Rank workflows worth automating', id: 'Urutkan alur yang paling layak diotomasi' },
       { en: 'Pick the right stack and approach', id: 'Pilih pendekatan dan tools yang tepat' },
-      { en: 'Clear scope, timeline and estimate', id: 'Cakupan, estimasi waktu, dan biaya jelas' },
+      { en: 'Scoped plan and realistic timeline', id: 'Rencana cakupan dan estimasi waktu jelas' },
       { en: 'Zero obligation to build with us', id: 'Tanpa kewajiban lanjut bersama kami' },
     ],
     footer: { en: 'NDA on request · 30 minutes', id: 'NDA bila diperlukan · 30 menit' },
