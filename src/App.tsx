@@ -7,6 +7,7 @@ import SystemDiagram from './components/SystemDiagram';
 import CustomerStoriesCarousel from './components/CustomerStoriesCarousel';
 import IntegrationsSection from './components/IntegrationsSection';
 import RoiCalculator from './components/RoiCalculator';
+import TrustSection from './components/TrustSection';
 import PricingSection from './components/PricingSection';
 import FaqSection from './components/FaqSection';
 import ConnectedAppShellShowcase from './components/ConnectedAppShellShowcase';
@@ -32,6 +33,7 @@ export default function App() {
           <CustomerStoriesCarousel />
           <IntegrationsSection />
           <RoiCalculator />
+          <TrustSection />
           <PricingSection />
           <FaqSection />
 

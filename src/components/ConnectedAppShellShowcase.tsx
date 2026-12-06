@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Reveal, PerspectiveScrollTilt, useInView } from '../motion';
 import { useLang } from '../i18n';
-import { FINAL_CTA, PROCESS, SITE } from '../data/landingData';
+import { FINAL_CTA, PROCESS, SITE, TRUST } from '../data/landingData';
 
 interface ProcessCardMeta {
   icon: string;
@@ -258,8 +258,23 @@ export default function ConnectedAppShellShowcase() {
             {FINAL_CTA.timeZones.join(' · ')}
           </p>
 
+          <div className="mt-4 inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/85 shadow-[0_2px_10px_rgba(15,23,42,0.04)]">
+            <img
+              src="/images/steve-founder.webp"
+              alt={TRUST.founder.name}
+              width={28}
+              height={28}
+              loading="lazy"
+              decoding="async"
+              className="w-7 h-7 rounded-full object-cover object-top ring-1 ring-black/10 shrink-0"
+            />
+            <span className="text-xs font-medium text-ink-secondary">
+              {t(FINAL_CTA.founderPill)}
+            </span>
+          </div>
+
           <a
-            href={SITE.calendly}
+            href={SITE.whatsapp(t(FINAL_CTA.waPrefill))}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 bg-[#0055FF] hover:bg-[#0044CC] text-white text-xs sm:text-sm font-medium px-7 sm:px-8 py-3 sm:py-3.5 rounded-full flex items-center gap-2 shadow-[0_8px_24px_-4px_rgba(0,85,255,0.38)] active:scale-[0.96] transition-[background-color,box-shadow,transform] cursor-pointer border border-blue-400/30"

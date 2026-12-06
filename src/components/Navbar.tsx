@@ -172,7 +172,7 @@ export default function Navbar() {
             <LangSwitch />
 
             <a
-              href={SITE.calendly}
+              href={SITE.whatsapp(t(SITE.waPrefillAudit))}
               target="_blank"
               rel="noopener noreferrer"
               className="whitespace-nowrap bg-[#0A0D14] hover:bg-[#1E2330] text-white font-medium text-sm sm:text-[15px] px-6 sm:px-7 py-2.5 sm:py-3 rounded-full active:scale-[0.96] transition-[background-color,transform] duration-150 cursor-pointer select-none"
@@ -219,7 +219,7 @@ export default function Navbar() {
 
             <div className="pt-3.5 border-t border-slate-100 flex flex-col gap-2">
               <a
-                href={SITE.calendly}
+                href={SITE.whatsapp(t(SITE.waPrefillAudit))}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}

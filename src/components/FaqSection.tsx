@@ -80,14 +80,14 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="py-16 sm:py-24 lg:py-24 bg-white border-t border-[#E2E8F0]/80 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-20 bg-white border-t border-[#E2E8F0]/80 relative overflow-hidden"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* ========================================================= */}
         {/* EDITORIAL HEADER WITH ETHEREAL RADIAL AMBIENT AURA        */}
         {/* ========================================================= */}
-        <Reveal y={24} duration={0.9} className="relative text-center mb-16 sm:mb-20 lg:mb-24 pt-4 sm:pt-6">
+        <Reveal y={24} duration={0.9} className="relative z-20 text-center mb-6 sm:mb-8 lg:mb-0 pt-2 sm:pt-4">
           {/* Giant Typographic FAQ Watermark SVG */}
           <div 
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[46%] w-[720px] sm:w-[820px] max-w-[92vw] pointer-events-none -z-10 select-none flex items-center justify-center"
@@ -148,7 +148,7 @@ export default function FaqSection() {
         {/* ========================================================= */}
         {/* MASTER BENTO SHOWCASE (CUSTOM FIGMA 1011 x 941 SVG FRAME) */}
         {/* ========================================================= */}
-        <ImageReveal delay={0.15} y={32} className="w-full max-w-[1120px] xl:max-w-[1180px] mx-auto relative z-10">
+        <ImageReveal delay={0.15} y={32} className="w-full max-w-[1120px] xl:max-w-[1180px] mx-auto relative z-10 lg:-mt-32 xl:-mt-40">
           
           {/* DESKTOP / TABLET (lg+): Lockstep 1011:941 Aspect Ratio Container */}
           <div className="relative w-full aspect-[1011/941] hidden lg:block">

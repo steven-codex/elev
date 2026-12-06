@@ -104,7 +104,7 @@ export default function Footer() {
               </h4>
               <ul className="space-y-2.5 text-body-sm">
                 <li>
-                  <a href={SITE.calendly} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <a href={SITE.whatsapp(t(SITE.waPrefillAudit))} target="_blank" rel="noopener noreferrer" className={linkClass}>
                     {t(FOOTER.bookAudit)}
                   </a>
                 </li>

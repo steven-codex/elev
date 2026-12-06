@@ -20,7 +20,7 @@ export const SITE = {
   brand: 'Newseed',
   tagline: { en: 'AI automation & growth systems', id: 'Sistem otomasi AI & pertumbuhan bisnis' },
   calendly: 'https://calendly.com/stevenal021200/30min',
-  whatsapp: (text: string) => `https://wa.me/6282124747385?text=${encodeURIComponent(text)}`,
+  whatsapp: (text: string) => `https://wa.me/15674784527?text=${encodeURIComponent(text)}`,
   email: '[CONFIRM] contact email', // PRD 00 open item 2
   cta: {
     primary: { en: 'Book a free audit', id: 'Jadwalkan audit gratis' },
@@ -35,6 +35,10 @@ export const SITE = {
   waPrefillDefault: {
     en: "Hi Newseed, I'd like to talk about automating part of my business.",
     id: 'Halo Newseed, saya ingin diskusi otomasi untuk bisnis saya.',
+  },
+  waPrefillAudit: {
+    en: "Hi Newseed, I'd like to book a free 30-minute workflow audit.",
+    id: 'Halo Newseed, saya ingin jadwalkan audit alur kerja gratis 30 menit.',
   },
   langSwitch: { en: 'EN · ID', id: 'EN · ID' },
   // Accessible names, titles and control labels (EN / ID).
@@ -57,12 +61,12 @@ export const SITE = {
   },
   meta: {
     title: {
-      en: 'AI Automation & WhatsApp AI Agents for Growing Businesses | Newseed',
-      id: 'Otomasi AI & AI Agent WhatsApp untuk Bisnis yang Bertumbuh | Newseed',
+      en: 'AI Automation & Custom Workflow Systems | Newseed',
+      id: 'Otomasi AI & Sistem Alur Kerja Kustom | Newseed',
     },
     description: {
-      en: 'Newseed builds AI agents and workflow automations that answer customers on WhatsApp, follow up every lead and keep your data in sync. Free 30-minute audit.',
-      id: 'Newseed membangun AI agent dan otomasi alur kerja yang menjawab pelanggan di WhatsApp, menindaklanjuti setiap prospek, dan menjaga data tetap sinkron. Audit gratis 30 menit.',
+      en: 'Newseed builds AI agents and automations that reply to leads on WhatsApp and email, update your CRM, and handle repetitive ops work. Free 30-minute audit.',
+      id: 'Newseed membangun AI agent dan otomasi yang membalas prospek di WhatsApp maupun email, merapikan CRM, dan mengurus kerja operasional berulang. Audit gratis 30 menit.',
     },
     ogLocale: { en: 'en_US', id: 'id_ID' },
     url: { en: 'https://www.newseedglobal.com/', id: 'https://www.newseedglobal.com/id' },
@@ -84,14 +88,14 @@ export const HERO = {
   h1Lead: { en: 'Your business keeps running.', id: 'Bisnis terus jalan.' },
   h1Accent: { en: 'The repetitive work runs itself.', id: 'Kerja repetitif, biar sistem yang urus.' },
   sub: {
-    en: 'We build AI agents and automations that answer customers on WhatsApp, follow up every lead, and keep your data in sync, so your team works on what actually grows the business.',
-    id: 'Kami membangun AI agent dan otomasi yang menjawab pelanggan di WhatsApp, menindaklanjuti setiap prospek, dan menjaga data tetap sinkron, sehingga tim Anda fokus pada pekerjaan yang benar-benar menumbuhkan bisnis.',
+    en: "We build AI agents and automations that reply to leads on WhatsApp and email, update your CRM, and handle the busywork your team shouldn't be doing by hand.",
+    id: 'Kami membangun AI agent dan otomasi yang membalas prospek di WhatsApp maupun email, merapikan CRM, dan mengurus kerja berulang yang menyita waktu tim Anda.',
   },
   cta1: { en: 'Book a free audit', id: 'Jadwalkan audit gratis' },
   cta2: { en: 'See how it works', id: 'Lihat cara kerjanya' },
   trust: {
-    en: 'Free 30-min audit · Built for education, property, distribution and field services · Your team stays in control',
-    id: 'Audit gratis 30 menit · Untuk pendidikan, properti, distribusi, dan layanan lapangan · Kendali tetap di tim Anda',
+    en: 'Free 30-min audit · Live in 2–4 weeks · Everything stays on your accounts',
+    id: 'Audit gratis 30 menit · Live dalam 2–4 minggu · Semua akun milik Anda',
   },
   chips: [
     { en: '38 chats unanswered', id: '38 chat belum dibalas' },
@@ -263,8 +267,8 @@ export const SERVICES = {
     accent: { en: 'More room to grow.', id: 'Lebih banyak ruang untuk tumbuh.' },
   },
   sub: {
-    en: "Start with the one process that eats the most time. Connect the rest when you're ready.",
-    id: 'Mulai dari satu proses yang paling menyita waktu. Hubungkan sisanya saat Anda siap.',
+    en: 'Start with the one bottleneck eating your week. Add the rest once it pays for itself.',
+    id: 'Mulai dari satu pekerjaan yang paling menyita waktu. Tambahkan sisanya kalau hasilnya sudah terasa.',
   },
   items: [
     {
@@ -572,6 +576,86 @@ export const ROI = {
   },
 };
 
+export const TRUST = {
+  heading: {
+    lead: { en: 'Built in your tools.', id: 'Dibangun di tools Anda.' },
+    accent: { en: 'Owned by you.', id: 'Sepenuhnya milik Anda.' },
+  },
+  sub: {
+    en: 'No locked-in platform or monthly SaaS markup. Your workflows run on your own accounts, with clear approvals and a fixed price.',
+    id: 'Tidak dikunci di platform tertutup. Semua alur berjalan di akun Anda sendiri, dengan persetujuan yang jelas dan harga tetap.',
+  },
+  pillars: [
+    {
+      num: '01',
+      title: { en: 'Fixed scope & price', id: 'Cakupan & harga tetap' },
+      body: {
+        en: 'You get a clear timeline and a fixed quote in USD or IDR before we write anything. No surprise hourly bills.',
+        id: 'Anda dapat estimasi waktu dan harga pasti (USD atau IDR) sebelum sistem dibuat. Tanpa tagihan per jam yang membengkak.',
+      },
+    },
+    {
+      num: '02',
+      title: { en: 'Talk to the builder', id: 'Langsung dengan engineer' },
+      body: {
+        en: 'No account managers or sales scripts. You work directly with the engineer building and testing your flows.',
+        id: 'Tanpa perantara sales. Anda langsung berdiskusi dengan engineer yang membangun dan menguji sistemnya.',
+      },
+    },
+    {
+      num: '03',
+      title: { en: 'Your accounts, your keys', id: 'Akun & API milik Anda' },
+      body: {
+        en: 'Everything runs inside your own n8n, Supabase, CRM, and email. You keep full access and docs.',
+        id: 'Semua berjalan di akun n8n, Supabase, CRM, dan email milik Anda. Akses dan dokumentasi penuh tetap di tangan Anda.',
+      },
+    },
+    {
+      num: '04',
+      title: { en: 'Private by default', id: 'Data tetap privat' },
+      body: {
+        en: 'We connect through paid API tiers that never train public models on your data, and sign an NDA if needed.',
+        id: 'Terhubung lewat API berbayar yang tidak memakai data Anda untuk melatih model publik, dan siap pakai NDA bila perlu.',
+      },
+    },
+  ],
+  card: {
+    title: { en: 'Approval before sending', id: 'Persetujuan sebelum kirim' },
+    waiting: { en: 'Needs OK', id: 'Butuh ACC' },
+    approved: { en: 'Sent', id: 'Terkirim' },
+    payloadLabel: { en: 'Draft email · Gmail', id: 'Draft email · Gmail' },
+    payloadTitle: { en: 'Quote #1048 · Cool Air HVAC', id: 'Penawaran #1048 · Cool Air HVAC' },
+    payloadMeta: { en: '$2,400 · PDF attached · Client verified', id: '$2.400 · PDF terlampir · Klien terverifikasi' },
+    approveBtn: { en: 'Approve & send', id: 'Setujui & kirim' },
+    resetBtn: { en: 'Reset demo', id: 'Ulangi demo' },
+    logs: [
+      { time: '09:14', text: { en: 'Form read and pricing checked', id: 'Formulir dibaca dan harga dihitung' } },
+      { time: '09:15', text: { en: 'Drafted PDF quote, waiting for your OK', id: 'Draft PDF dibuat, menunggu ACC Anda' } },
+    ],
+    approvedLog: { time: '09:16', text: { en: 'Approved by Ops Lead · Sent via Gmail', id: 'Disetujui Ops Lead · Terkirim via Gmail' } },
+    footerLead: { en: 'Example', id: 'Contoh' },
+    footerRest: {
+      en: ' – sensitive actions pause for your OK in Slack or WhatsApp.',
+      id: ' – aksi penting berhenti dulu menunggu ACC Anda di Slack atau WhatsApp.',
+    },
+  },
+  founder: {
+    eyebrow: { en: 'Who builds your system', id: 'Yang membangun sistem Anda' },
+    name: 'Steve',
+    role: { en: 'Founder & AI System Engineer', id: 'Founder & AI System Engineer' },
+    bio: {
+      en: "I build the systems at Newseed myself. When we get on a call, you're talking straight to the person who will map your workflow, connect your tools, and keep it running.",
+      id: 'Saya sendiri yang merancang dan membangun sistemnya di Newseed. Jadi sejak obrolan pertama, Anda langsung bicara dengan orang yang benar-benar mengerjakan dan merawat alurnya.',
+    },
+    cta: { en: 'Message Steve on WhatsApp', id: 'Chat Steve di WhatsApp' },
+    waPrefill: {
+      en: "Hi Steve, I'd like to discuss automating some workflows at my company.",
+      id: 'Halo Steve, saya ingin diskusi otomasi alur kerja di bisnis saya.',
+    },
+    alt: { en: 'Steve, Founder & AI System Engineer at Newseed', id: 'Steve, Founder & AI System Engineer di Newseed' },
+  },
+};
+
 export const ENGAGEMENT = {
   eyebrow: { en: 'Pricing', id: 'Harga' },
   heading: {
@@ -586,11 +670,11 @@ export const ENGAGEMENT = {
     name: { en: 'Build', id: 'Build' },
     badge: { en: 'Project', id: 'Proyek' },
     ribbon: { en: 'Fixed scope', id: 'Cakupan tetap' },
-    price: { en: '2–4 weeks', id: '2–4 minggu' },
+    price: { en: 'From $1,500', id: 'Mulai Rp 25 jt' },
     unit: { en: '/ project', id: '/ proyek' },
     body: {
-      en: 'A scoped project with clear milestones, fixed scope agreed before we start.',
-      id: 'Proyek dengan cakupan dan milestone jelas, disepakati sebelum kami mulai.',
+      en: 'Live in 2–4 weeks with clear milestones and a fixed quote agreed upfront.',
+      id: 'Selesai dalam 2–4 minggu dengan milestone jelas dan harga tetap yang disepakati di awal.',
     },
     note: { en: 'Fixed scope · Milestones', id: 'Cakupan tetap · Milestone' },
     cta: { en: 'Discuss a project', id: 'Diskusikan proyek' },
@@ -602,7 +686,7 @@ export const ENGAGEMENT = {
     features: [
       { en: 'Process audit and solution design', id: 'Audit proses dan desain solusi' },
       { en: 'AI agent or workflow built on your tools', id: 'AI agent atau workflow di atas tools Anda' },
-      { en: 'Integrations with CRM, Sheets, email', id: 'Integrasi dengan CRM, Sheets, email' },
+      { en: 'Integrations across WhatsApp, email, CRM & Slack', id: 'Integrasi WhatsApp, email, CRM & Slack' },
       { en: 'Testing with real cases', id: 'Pengujian dengan kasus nyata' },
       { en: 'Team training and hand-off docs', id: 'Pelatihan tim dan dokumentasi' },
       { en: '30 days of post-launch fixes', id: '30 hari perbaikan setelah live' },
@@ -612,11 +696,11 @@ export const ENGAGEMENT = {
   grow: {
     name: { en: 'Grow', id: 'Grow' },
     badge: { en: 'Ongoing', id: 'Berkelanjutan' }, // Q2 resolved: "Most chosen" is unverified
-    price: { en: 'Monthly', id: 'Bulanan' },
-    unit: { en: '/ retainer', id: '/ retainer' },
+    price: { en: 'From $1,000', id: 'Mulai Rp 16 jt' },
+    unit: { en: '/ month', id: '/ bulan' },
     body: {
-      en: 'Monitoring, fixes and new flows each month as your business changes.',
-      id: 'Pemantauan, perbaikan, dan alur baru setiap bulan seiring bisnis berubah.',
+      en: 'We watch your flows, fix things when APIs change, and build new automations each month.',
+      id: 'Kami pantau sistem Anda, perbaiki kalau ada API yang berubah, dan tambah alur baru tiap bulan.',
     },
     note: { en: 'Cancel anytime', id: 'Bisa berhenti kapan saja' },
     cta: { en: 'Ask about retainers', id: 'Tanya soal retainer' },
@@ -631,7 +715,7 @@ export const ENGAGEMENT = {
       { en: 'New flows each month', id: 'Alur baru setiap bulan' },
       { en: 'Prompt and knowledge-base updates', id: 'Pembaruan prompt dan knowledge base' },
       { en: 'Monthly impact report', id: 'Laporan dampak bulanan' },
-      { en: 'Priority WhatsApp support', id: 'Dukungan prioritas via WhatsApp' },
+      { en: 'Priority Slack & WhatsApp support', id: 'Dukungan prioritas via Slack & WhatsApp' },
     ],
     footer: { en: 'Scope reviewed every month', id: 'Cakupan ditinjau setiap bulan' },
   },
@@ -642,17 +726,21 @@ export const ENGAGEMENT = {
     unit: { en: '/ 30 min', id: '/ 30 mnt' },
     title: { en: 'Not sure where to start?', id: 'Belum tahu mulai dari mana?' },
     body: {
-      en: "30-minute call. We map your bottlenecks and tell you what's worth automating.",
-      id: 'Sesi 30 menit. Kami petakan hambatan Anda dan tunjukkan yang layak diotomasi.',
+      en: "A 30-minute call where we look at how your team works and point out what's worth automating.",
+      id: 'Obrolan 30 menit untuk melihat alur kerja tim Anda dan bagian mana yang paling layak diotomasi.',
     },
     cta: { en: 'Book a free audit', id: 'Jadwalkan audit gratis' },
+    waPrefill: {
+      en: "Hi Newseed, I'd like to book a free 30-minute audit.",
+      id: 'Halo Newseed, saya ingin jadwalkan audit gratis 30 menit.',
+    },
     features: [
-      { en: '30-minute call with an engineer', id: 'Sesi 30 menit langsung dengan engineer' },
-      { en: 'Map your biggest process bottlenecks', id: 'Petakan hambatan proses paling besar' },
-      { en: 'Rank workflows worth automating', id: 'Urutkan alur yang paling layak diotomasi' },
-      { en: 'Pick the right stack and approach', id: 'Pilih pendekatan dan tools yang tepat' },
-      { en: 'Scoped plan and realistic timeline', id: 'Rencana cakupan dan estimasi waktu jelas' },
-      { en: 'Zero obligation to build with us', id: 'Tanpa kewajiban lanjut bersama kami' },
+      { en: '30-minute call directly with Steve', id: 'Sesi 30 menit langsung dengan Steve' },
+      { en: 'Walk through your daily bottlenecks', id: 'Bedah hambatan kerja harian tim Anda' },
+      { en: 'Pick the highest-impact flows first', id: 'Pilih alur dengan dampak paling cepat' },
+      { en: 'Map the exact tools and approach', id: 'Tentukan tools dan cara kerja yang pas' },
+      { en: 'Clear scope, timeline, and fixed quote', id: 'Rencana, estimasi waktu, dan harga jelas' },
+      { en: 'No pressure to build with us', id: 'Tanpa kewajiban lanjut kerja sama' },
     ],
     footer: { en: 'NDA on request · 30 minutes', id: 'NDA bila diperlukan · 30 menit' },
   },
@@ -695,8 +783,8 @@ export const FAQ = {
       badge: { en: 'Fixed scope', id: 'Cakupan tetap' },
       q: { en: 'How much does it cost?', id: 'Berapa biayanya?' },
       a: {
-        en: 'It depends on scope. After the free audit you get a fixed-scope proposal, so you know the price before anything is built.',
-        id: 'Tergantung cakupan. Setelah audit gratis Anda menerima proposal dengan cakupan tetap, jadi harga sudah jelas sebelum apa pun dibangun.',
+        en: 'Projects start from $1,500 (fixed scope) and ongoing retainers from $1,000/month. After the free audit you receive an exact proposal in USD or IDR within 24 hours.',
+        id: 'Proyek mulai dari Rp 25 jt (cakupan tetap) dan retainer mulai dari Rp 16 jt/bulan. Setelah audit gratis Anda menerima proposal harga pasti (IDR atau USD) dalam 24 jam.',
       },
       alt: { en: 'Person working on a laptop in a coworking space', id: 'Seseorang bekerja di depan laptop di ruang kerja bersama' },
     },
@@ -716,19 +804,27 @@ export const FAQ = {
 export const FINAL_CTA = {
   heading: { en: 'Book a 30-minute audit', id: 'Jadwalkan audit 30 menit' },
   sub: {
-    en: "Talk directly with the engineer who'd build it. No sales script.",
-    id: 'Bicara langsung dengan engineer yang akan membangunnya. Tanpa naskah sales.',
+    en: 'Talk straight with Steve, the engineer building it. No sales deck.',
+    id: 'Ngobrol langsung dengan Steve yang membangun sistemnya. Tanpa presentasi sales.',
   },
   agenda: [
-    { en: 'Map your bottlenecks', id: 'Petakan hambatan proses' },
+    { en: 'Look at where your team loses time', id: 'Lihat di mana waktu tim paling banyak habis' },
     {
-      en: 'Pick the right approach: workflow, AI agent or direct integration',
-      id: 'Tentukan pendekatan: workflow, AI agent, atau integrasi langsung',
+      en: 'Pick the right fix: workflow, AI agent, or sync',
+      id: 'Pilih solusi yang pas: workflow, AI agent, atau sinkronisasi',
     },
-    { en: 'Leave with a scoped plan and timeline', id: 'Pulang dengan rencana dan estimasi waktu yang jelas' },
+    { en: 'Leave with a clear plan, timeline, and price', id: 'Pulang dengan rencana, waktu, dan estimasi biaya yang jelas' },
   ],
   timeZones: ['Jakarta (WIB)', 'Singapore (SGT)', 'Dubai (GST)', 'London', 'New York'],
-  trust: { en: 'NDA on request · Free · 30 minutes', id: 'NDA bila diperlukan · Gratis · 30 menit' },
+  founderPill: {
+    en: 'Direct chat with Steve · Founder & AI System Engineer',
+    id: 'Chat langsung dengan Steve · Founder & AI System Engineer',
+  },
+  trust: { en: 'Direct WhatsApp booking · NDA on request · Free 30 minutes', id: 'Booking langsung via WhatsApp · NDA bila diperlukan · Gratis 30 menit' },
+  waPrefill: {
+    en: "Hi Newseed, I'd like to book a 30-minute audit with an engineer.",
+    id: 'Halo Newseed, saya ingin jadwalkan audit 30 menit langsung dengan engineer.',
+  },
 };
 
 // App shell mockup copy (Example content), 00b §H. Used by ConnectedAppShellShowcase.
@@ -791,8 +887,8 @@ export const FOOTER = {
     accent: { en: 'get their time back', id: 'mendapatkan waktunya kembali' },
   },
   tagline: {
-    en: 'AI automation & growth systems for teams that would rather grow than copy-paste.',
-    id: 'Sistem otomasi AI untuk tim yang lebih memilih tumbuh daripada copy-paste.',
+    en: 'AI automations built for teams that have better things to do than copy-paste.',
+    id: 'Otomasi AI untuk tim yang punya pekerjaan lebih penting daripada copy-paste.',
   },
   headings: {
     services: { en: 'Services', id: 'Layanan' },
@@ -915,7 +1011,7 @@ export const DECK = {
     title: { en: 'Meet your', id: 'Kenalan dengan' },
     accent: { en: 'AI agent', id: 'AI agent' },
     suffix: { en: '', id: 'Anda' },
-    chip: 'wa.me/6282124747385',
+    chip: 'wa.me/15674784527',
     copy: { en: 'Copy', id: 'Salin' },
     copied: { en: 'Copied!', id: 'Tersalin!' },
     sub: {

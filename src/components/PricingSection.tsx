@@ -180,7 +180,7 @@ export default function PricingSection() {
       unit: t(ENGAGEMENT.audit.unit),
       body: t(ENGAGEMENT.audit.body),
       cta: t(ENGAGEMENT.audit.cta),
-      href: SITE.calendly,
+      href: SITE.whatsapp(t(ENGAGEMENT.audit.waPrefill)),
       icon: <Compass className="w-3.5 h-3.5 stroke-[2]" />,
       features: ENGAGEMENT.audit.features,
       footer: t(ENGAGEMENT.audit.footer),

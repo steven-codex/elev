@@ -168,7 +168,7 @@ export default function MultiProductHero() {
           <Reveal delay={0.16} y={12} duration={0.5} blur={4} className="w-full">
             <div className="mt-9 sm:mt-11 flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-lg mx-auto">
               <a
-                href={SITE.calendly}
+                href={SITE.whatsapp(t(SITE.waPrefillAudit))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto h-13 px-8 rounded-full bg-gradient-to-r from-[#2F6BEA] to-[#0055FF] hover:brightness-105 active:scale-[0.96] text-white text-sm font-medium whitespace-nowrap shadow-[0_8px_20px_-6px_rgba(0,85,255,0.35)] hover:shadow-[0_12px_24px_-6px_rgba(0,85,255,0.45)] transition-[transform,box-shadow,filter] duration-150 ease-out cursor-pointer flex items-center justify-center gap-2 shrink-0"
