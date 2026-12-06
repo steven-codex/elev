@@ -222,14 +222,15 @@ export default function GlassyFaqInteractiveCard({
         whileTap={{ scale: 0.96 }}
         style={{
           borderRadius: isExpanded ? 24 : 9999,
-          background: 'rgba(255, 255, 255, 0.22)',
+          background: isExpanded ? 'rgba(10, 14, 24, 0.74)' : 'rgba(255, 255, 255, 0.26)',
+          border: isExpanded ? '1px solid rgba(255, 255, 255, 0.18)' : '1px solid rgba(255, 255, 255, 0.28)',
           backdropFilter: 'blur(24px) saturate(180%)',
           WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-          boxShadow: 'none'
+          boxShadow: isExpanded ? '0 14px 36px rgba(0, 0, 0, 0.28)' : 'none'
         }}
         className={`pointer-events-auto cursor-pointer relative overflow-hidden backdrop-blur-xl ${
           isExpanded
-            ? 'w-[92%] sm:w-[370px] max-w-[370px] min-h-[142px] max-h-[168px] p-4 sm:p-5 flex flex-col items-center justify-center'
+            ? 'w-[92%] max-w-[390px] min-h-[164px] max-h-[216px] p-4 sm:p-5 flex flex-col items-center justify-center'
             : 'w-[90%] sm:w-[370px] max-w-[370px] h-[43px] px-6 flex items-center justify-center'
         }`}
       >
@@ -292,7 +293,7 @@ export default function GlassyFaqInteractiveCard({
                     transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
                     className="w-full text-center px-1"
                   >
-                    <span className="block text-[13px] sm:text-[14px] font-medium text-white leading-[1.38] tracking-[-0.01em]">
+                    <span className="block text-[15px] sm:text-[17px] font-medium text-white leading-[1.35] tracking-[-0.01em]">
                       {questionWords.map((word, i) => (
                         <motion.span
                           key={i}
@@ -335,7 +336,7 @@ export default function GlassyFaqInteractiveCard({
                     */}
                     <div
                       ref={scrollContainerRef}
-                      className="w-full max-h-[78px] sm:max-h-[84px] overflow-hidden relative px-1 py-0.5"
+                      className="w-full max-h-[124px] sm:max-h-[136px] overflow-hidden relative px-1 py-0.5"
                       style={{
                         maskImage: hasOverflow
                           ? 'linear-gradient(to bottom, transparent 0%, black 8px, black calc(100% - 8px), transparent 100%)'
@@ -352,7 +353,7 @@ export default function GlassyFaqInteractiveCard({
                           duration: scrollDuration,
                           ease: [0.25, 0.1, 0.25, 1]
                         }}
-                        className="text-[12.5px] sm:text-[13px] font-normal text-white/95 text-center leading-[1.46] tracking-[-0.01em] will-change-transform"
+                        className="text-[14px] sm:text-[15.5px] font-normal text-white/95 text-center leading-[1.48] tracking-[-0.01em] will-change-transform"
                       >
                         {answerWords.map((word, i) => (
                           <motion.span
