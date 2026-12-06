@@ -49,7 +49,7 @@ export default function IntegrationsSection() {
               <Reveal y={24}>
                 <h2 className="text-h2 xl:text-h2-lg font-medium text-ink text-balance">
                   {t(INTEGRATIONS.heading.lead)} <br />
-                  <span className="font-instrument italic font-normal text-[#5A95FF] bg-gradient-to-r from-[#4A8DFF] via-[#60A5FA] to-[#93C5FD] bg-clip-text text-transparent">
+                  <span className="text-[#5A95FF] bg-gradient-to-r from-[#4A8DFF] via-[#60A5FA] to-[#93C5FD] bg-clip-text text-transparent">
                     {t(INTEGRATIONS.heading.accent)}
                   </span>
                 </h2>

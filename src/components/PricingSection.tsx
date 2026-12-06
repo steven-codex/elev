@@ -45,40 +45,54 @@ function EngagementCard({ tier }: { tier: TierConfig }) {
   const isFeatured = !!tier.featured;
 
   return (
-    <article
+    <div
       className={[
-        'relative rounded-lg overflow-hidden flex flex-col justify-between p-6 sm:p-7 w-full max-w-[400px] lg:max-w-none',
-        'transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:transform-none',
+        'group/card relative w-full max-w-[400px] lg:max-w-none flex',
         isFeatured
-          ? 'lg:w-[376px] xl:w-[392px] lg:z-20 border border-white/[0.16] shadow-[0_28px_84px_rgba(0,85,255,0.26),0_8px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]'
-          : 'lg:w-[344px] xl:w-[360px] lg:z-10 border border-white/[0.09] shadow-[0_20px_56px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] lg:hover:rotate-0 lg:hover:translate-y-0 lg:hover:z-30 lg:hover:border-white/[0.18] lg:focus-within:rotate-0 lg:focus-within:translate-y-0 lg:focus-within:z-30',
-        tier.tiltClass,
+          ? 'lg:w-[376px] xl:w-[392px] lg:z-20 lg:hover:z-30 lg:focus-within:z-30'
+          : 'lg:w-[344px] xl:w-[360px] lg:z-10 lg:hover:z-30 lg:focus-within:z-30',
       ].join(' ')}
-      style={{
-        background: isFeatured
-          ? 'linear-gradient(180deg, #0D121D 0%, #090C12 48%, #0B1630 100%)'
-          : 'linear-gradient(180deg, #0B0D12 0%, #08090C 65%, #0A0D14 100%)',
-      }}
     >
-      {/* Top-right specular flare behind the diagonal ribbon */}
-      {isFeatured && (
+      <article
+        className={[
+          'relative w-full rounded-lg overflow-hidden flex flex-col justify-between p-6 sm:p-7',
+          'transition-[transform,border-color] duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none',
+          isFeatured
+            ? 'border border-white/[0.16] shadow-[0_28px_84px_rgba(0,85,255,0.26),0_8px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)] lg:group-hover/card:-translate-y-1.5 lg:group-hover/card:scale-[1.015] lg:group-hover/card:border-white/[0.24]'
+            : 'border border-white/[0.09] shadow-[0_20px_56px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] lg:group-hover/card:rotate-0 lg:group-hover/card:translate-y-1 lg:group-hover/card:scale-[1.015] lg:group-hover/card:border-white/[0.2] lg:group-focus-within/card:rotate-0 lg:group-focus-within/card:translate-y-1 lg:group-focus-within/card:scale-[1.015]',
+          tier.tiltClass,
+        ].join(' ')}
+        style={{
+          background: isFeatured
+            ? 'linear-gradient(180deg, #0D121D 0%, #090C12 48%, #0B1630 100%)'
+            : 'linear-gradient(180deg, #0B0D12 0%, #08090C 65%, #0A0D14 100%)',
+        }}
+      >
+        {/* GPU-composited hover sheen (avoids repainting box-shadow on every frame) */}
         <div
-          className="pointer-events-none absolute -top-10 -right-10 w-44 h-44 rounded-full bg-[radial-gradient(circle,rgba(219,234,254,0.34)_0%,rgba(59,130,246,0.18)_42%,transparent_72%)] blur-md"
+          className="pointer-events-none absolute inset-0 rounded-lg opacity-0 lg:group-hover/card:opacity-100 transition-opacity duration-300 ease-out bg-[radial-gradient(120%_80%_at_50%_0%,rgba(59,130,246,0.12)_0%,transparent_65%)]"
           aria-hidden="true"
         />
-      )}
 
-      {/* Outer-edge vignette so side cards visually recede behind the center card */}
-      {tier.edgeVignette && (
-        <div
-          className={`pointer-events-none hidden lg:block absolute inset-0 z-10 transition-opacity duration-300 ${
-            tier.edgeVignette === 'left'
-              ? 'bg-gradient-to-r from-[#020204]/70 via-[#020204]/20 to-transparent'
-              : 'bg-gradient-to-l from-[#020204]/70 via-[#020204]/20 to-transparent'
-          }`}
-          aria-hidden="true"
-        />
-      )}
+        {/* Top-right specular flare behind the diagonal ribbon */}
+        {isFeatured && (
+          <div
+            className="pointer-events-none absolute -top-10 -right-10 w-44 h-44 rounded-full bg-[radial-gradient(circle,rgba(219,234,254,0.34)_0%,rgba(59,130,246,0.18)_42%,transparent_72%)] blur-md"
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Outer-edge vignette so side cards visually recede behind the center card */}
+        {tier.edgeVignette && (
+          <div
+            className={`pointer-events-none hidden lg:block absolute inset-0 z-10 transition-opacity duration-300 ease-out lg:group-hover/card:opacity-0 ${
+              tier.edgeVignette === 'left'
+                ? 'bg-gradient-to-r from-[#020204]/70 via-[#020204]/20 to-transparent'
+                : 'bg-gradient-to-l from-[#020204]/70 via-[#020204]/20 to-transparent'
+            }`}
+            aria-hidden="true"
+          />
+        )}
 
       {tier.ribbon && (
         <div
@@ -150,7 +164,8 @@ function EngagementCard({ tier }: { tier: TierConfig }) {
       <p className="relative z-10 mt-4 pt-1 text-[11px] text-white/45 text-center">
         {tier.footer}
       </p>
-    </article>
+      </article>
+    </div>
   );
 }
 
@@ -169,7 +184,7 @@ export default function PricingSection() {
       icon: <Compass className="w-3.5 h-3.5 stroke-[2]" />,
       features: ENGAGEMENT.audit.features,
       footer: t(ENGAGEMENT.audit.footer),
-      tiltClass: 'lg:-rotate-[4.2deg] lg:translate-y-7 lg:origin-bottom-right',
+      tiltClass: 'lg:-rotate-[4.2deg] lg:translate-y-7',
       edgeVignette: 'left',
     },
     {
@@ -198,7 +213,7 @@ export default function PricingSection() {
       icon: <TrendingUp className="w-3.5 h-3.5 stroke-[2]" />,
       features: ENGAGEMENT.grow.features,
       footer: t(ENGAGEMENT.grow.footer),
-      tiltClass: 'lg:rotate-[4.2deg] lg:translate-y-7 lg:origin-bottom-left',
+      tiltClass: 'lg:rotate-[4.2deg] lg:translate-y-7',
       edgeVignette: 'right',
     },
   ];
@@ -239,7 +254,7 @@ export default function PricingSection() {
           <Reveal delay={0.08} y={24}>
             <h2 className="mt-6 text-h2 lg:text-h2-lg font-semibold text-white tracking-tight text-balance">
               {t(ENGAGEMENT.heading.lead)}{' '}
-              <span className="font-instrument italic font-normal bg-gradient-to-r from-[#93C5FD] via-[#60A5FA] to-[#3B82F6] bg-clip-text text-transparent inline-block pr-1">
+              <span className="bg-gradient-to-r from-[#93C5FD] via-[#60A5FA] to-[#3B82F6] bg-clip-text text-transparent inline-block">
                 {t(ENGAGEMENT.heading.accent)}
               </span>
             </h2>

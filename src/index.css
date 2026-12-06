@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* ── Color roles (text) ── */
   --color-ink: #0A0D14;
@@ -23,22 +22,22 @@
 
   /* ── Type scale (8 roles). Mobile value is the base; `lg:` swaps to the desktop size. ── */
   --text-display: 2.5rem;
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.025em;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
   --text-display-lg: 4rem;
-  --text-display-lg--line-height: 1;
-  --text-display-lg--letter-spacing: -0.025em;
+  --text-display-lg--line-height: 1.05;
+  --text-display-lg--letter-spacing: -0.03em;
 
   --text-h2: 2rem;
   --text-h2--line-height: 1.05;
-  --text-h2--letter-spacing: -0.022em;
+  --text-h2--letter-spacing: -0.025em;
   --text-h2-lg: 3rem;
   --text-h2-lg--line-height: 1.05;
-  --text-h2-lg--letter-spacing: -0.022em;
+  --text-h2-lg--letter-spacing: -0.025em;
 
   --text-h3: 1.5rem;
-  --text-h3--line-height: 1.25;
-  --text-h3--letter-spacing: -0.012em;
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.02em;
 
   --text-lead: 1.125rem;
   --text-lead--line-height: 1.6;
@@ -104,20 +103,16 @@
     text-rendering: optimizeLegibility;
   }
 
-  *, ::before, ::after {
-    font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-
-  /* Body is Geist 400 with neutral tracking. Hierarchy comes from weight contrast (headings 500, numbers 600). */
+  /* Body is DM Sans 400 with neutral tracking. Hierarchy comes from weight contrast (headings 500, numbers 600). */
   body {
-    font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 400;
     letter-spacing: 0;
     color: var(--color-ink);
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 500;
   }
 
@@ -125,14 +120,6 @@
   a, button, label, input, textarea, select {
     font-weight: 500;
   }
-}
-
-/* Gradient italic accents (Instrument Serif). Weight is pinned to the face's only weight. */
-.font-editorial,
-.font-instrument,
-.font-serif {
-  font-family: 'Instrument Serif', Georgia, serif !important;
-  font-weight: 500 !important;
 }
 
 .text-balance {
@@ -190,6 +177,45 @@
 
 .animate-float-subtle {
   animation: float-subtle 4s ease-in-out infinite;
+}
+
+/* Process spread cards: GPU-only reveal from behind dashboard + gentle out-of-phase float */
+@keyframes process-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.process-card-reveal {
+  opacity: 0;
+  transform: translate3d(0px, 48px, 0) scale(0.92);
+  transition:
+    transform 720ms var(--ease-out),
+    opacity 500ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.process-card-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0px, 0px, 0) scale(1);
+}
+
+@media (min-width: 640px) {
+  .process-card-reveal {
+    transform: translate3d(var(--enter-x, 0px), var(--enter-y, 96px), 0) rotate(0deg) scale(0.92);
+  }
+
+  .process-card-reveal[data-revealed="true"] {
+    transform: translate3d(0px, var(--rest-y, 0px), 0) rotate(var(--rest-rot, 0deg)) scale(1);
+  }
+}
+
+.process-card-float {
+  animation: process-float 4.8s ease-in-out infinite;
+  will-change: transform;
 }
 
 /* System diagram connectors: a 8px dash tile drifts one tile per cycle, so it loops seamlessly. */

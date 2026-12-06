@@ -40,7 +40,7 @@ export default function CustomerStoriesCarousel() {
           <Reveal y={24} delay={0.08}>
             <h2 className="text-h2 lg:text-h2-lg text-ink font-medium text-balance">
               {t(CASE_STUDIES.headingLead)}{' '}
-              <span className="font-instrument italic font-normal bg-gradient-to-r from-[#418AC1] to-[#506DFD] bg-clip-text text-transparent inline-block pr-1">
+              <span className="bg-gradient-to-r from-[#418AC1] to-[#506DFD] bg-clip-text text-transparent inline-block">
                 {t(CASE_STUDIES.headingAccent)}
               </span>
             </h2>
@@ -139,7 +139,7 @@ export default function CustomerStoriesCarousel() {
 
                   {item.quote && !item.quote.confirm && (
                     <blockquote className="pl-4 border-l-2 border-[#0055FF]/40">
-                      <p className="font-editorial italic text-lg text-ink-secondary leading-relaxed">
+                      <p className="italic text-lg text-ink-secondary leading-relaxed">
                         {t(item.quote.text)}
                       </p>
                       <footer className="mt-2 text-xs text-ink-tertiary">{t(item.quote.by)}</footer>

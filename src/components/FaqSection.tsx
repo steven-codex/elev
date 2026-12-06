@@ -139,7 +139,7 @@ export default function FaqSection() {
           <h2 className="relative z-10 text-h2 lg:text-h2-lg text-ink font-medium text-balance">
             {t(FAQ.heading.lead)}
             <br />
-            <span className="font-instrument italic font-normal text-accent inline-block mt-1 sm:mt-2">
+            <span className="text-accent inline-block mt-1 sm:mt-2">
               {t(FAQ.heading.accent)}
             </span>
           </h2>

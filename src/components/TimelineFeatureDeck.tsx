@@ -1,41 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Mail,
   ChevronDown,
-  Calendar,
-  Shield,
   MessageSquare,
   CheckCircle2,
   Users
 } from 'lucide-react';
 import MinimalistMotionStage from './MinimalistMotionStage';
-import LiquidOrb from './LiquidOrb';
 import { Reveal, ImageReveal, LoopReplayButton, useLoopPlayback } from '../motion';
 import { useLang } from '../i18n';
-import { DECK, SERVICES, USE_CASES } from '../data/landingData';
-
-// Agent modes map 1:1 to USE_CASES.tabs (Sales, Operations, Customer service).
-const AGENT_MODES = [
-  {
-    orbState: 'idle' as const,
-    icon: (active: boolean) => (
-      <Mail className={`w-3.5 h-3.5 transition-colors duration-150 stroke-[2.2] shrink-0 ${active ? 'text-accent' : 'text-ink-tertiary group-hover/tab:text-ink-secondary'}`} />
-    )
-  },
-  {
-    orbState: 'thinking' as const,
-    icon: (active: boolean) => (
-      <Calendar className={`w-3.5 h-3.5 transition-colors duration-150 stroke-[2.2] shrink-0 ${active ? 'text-emerald-500' : 'text-ink-tertiary group-hover/tab:text-ink-secondary'}`} />
-    )
-  },
-  {
-    orbState: 'thinking' as const,
-    icon: (active: boolean) => (
-      <Shield className={`w-3.5 h-3.5 transition-colors duration-150 stroke-[2.2] shrink-0 ${active ? 'text-violet-500' : 'text-ink-tertiary group-hover/tab:text-ink-secondary'}`} />
-    )
-  }
-];
+import { DECK, SERVICES } from '../data/landingData';
 
 // Chart tabs map 1:1 to DECK.chart.sets (Chats, Leads, Hand-offs).
 const CHART_TAB_ICONS = [
@@ -49,6 +23,104 @@ const CHART_TAB_ICONS = [
     <Users className={`w-3.5 h-3.5 transition-colors duration-150 stroke-[2.2] shrink-0 ${active ? 'text-rose-500' : 'text-ink-tertiary group-hover/tab:text-ink-secondary'}`} />
   )
 ];
+
+const FEED_AVATAR_BG = [
+  'bg-[#0055FF]',
+  'bg-emerald-500',
+  'bg-violet-500',
+  'bg-amber-500',
+];
+
+function AgentsAtWorkCard() {
+  const { t } = useLang();
+  const feed = DECK.feed;
+
+  return (
+    <div className="bg-[#F8FAFD] rounded-[32px] p-6 sm:p-7 border border-slate-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_36px_rgba(0,85,255,0.08)] hover:border-blue-200 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between relative overflow-hidden">
+      {/* Header: stacked agent avatars + count + Live pill */}
+      <div className="flex items-center justify-between gap-3 pb-4 border-b border-slate-200/70">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center -space-x-1.5 shrink-0" aria-hidden="true">
+            {feed.items.map((item, i) => (
+              <span
+                key={item.initials}
+                className={`w-6 h-6 rounded-full ${FEED_AVATAR_BG[i]} ring-2 ring-[#F8FAFD] text-[9px] font-semibold text-white flex items-center justify-center`}
+              >
+                {item.initials}
+              </span>
+            ))}
+          </div>
+          <span className="text-[13px] sm:text-sm font-medium text-ink tracking-tight truncate">
+            {t(feed.title)}
+          </span>
+        </div>
+
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200/85 shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[11px] font-medium text-emerald-700 shrink-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          <span>{t(feed.live)}</span>
+        </span>
+      </div>
+
+      {/* Live agent activity rows */}
+      <div className="divide-y divide-slate-200/60 mt-1">
+        {feed.items.map((item, i) => (
+          <div
+            key={item.time}
+            className="py-2.5 first:pt-2.5 last:pb-0 flex items-center gap-2.5"
+          >
+            <span className="text-[11px] font-mono text-ink-tertiary tabular-nums shrink-0">
+              {item.time}
+            </span>
+
+            <span
+              className={`w-6 h-6 rounded-full ${FEED_AVATAR_BG[i]} text-[9px] font-semibold text-white flex items-center justify-center shrink-0`}
+            >
+              {item.initials}
+            </span>
+
+            <div className="min-w-0 flex-1">
+              <p className="text-[12px] font-medium text-ink leading-tight truncate">
+                {t(item.agent)}
+              </p>
+              <p className="text-[11px] text-ink-tertiary leading-tight mt-0.5 truncate">
+                {t(item.action)}
+              </p>
+            </div>
+
+            <div className="shrink-0 flex items-center gap-1.5">
+              <span
+                title={item.tool}
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-slate-200/85 shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[10px] font-medium text-ink-secondary"
+              >
+                <span
+                  aria-hidden="true"
+                  className="w-3 h-3 shrink-0"
+                  style={{
+                    backgroundColor: item.color,
+                    maskImage: `url(${item.icon})`,
+                    WebkitMaskImage: `url(${item.icon})`,
+                    maskSize: 'contain',
+                    WebkitMaskSize: 'contain',
+                    maskRepeat: 'no-repeat',
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskPosition: 'center',
+                    WebkitMaskPosition: 'center',
+                  }}
+                />
+                <span className="hidden xl:inline">{item.tool}</span>
+              </span>
+
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-slate-200/85 text-[10px] font-medium text-emerald-700 whitespace-nowrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span>{t(item.status)}</span>
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function HoursSavedCard() {
   const { lang, t } = useLang();
@@ -90,9 +162,9 @@ function HoursSavedCard() {
       onMouseEnter={() => setIsCardHovered(true)}
       onMouseLeave={() => setIsCardHovered(false)}
       ref={cardRef}
-      className="relative bg-[#F8FAFD] rounded-[32px] p-7 sm:p-8 border border-slate-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between hover:shadow-[0_12px_36px_rgba(0,85,255,0.08)] hover:border-blue-200 transition-[box-shadow,border-color] duration-300 flex-1 relative overflow-hidden group min-h-[380px]"
+      className="relative bg-[#F8FAFD] rounded-[32px] p-6 sm:p-7 border border-slate-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between hover:shadow-[0_12px_36px_rgba(0,85,255,0.08)] hover:border-blue-200 transition-[box-shadow,border-color] duration-300 flex-1 overflow-hidden group min-h-[340px]"
     >
-      <div className="relative z-10">
+      <div className="relative z-10 flex-1 flex flex-col">
         {/* Top Row: card title & range */}
         <div className="flex items-start justify-between">
           <div>
@@ -159,7 +231,7 @@ function HoursSavedCard() {
         </div>
 
         {/* Stadium Capsule Bar Chart (Clean, grid-free, luminous pills) */}
-        <div className="h-44 sm:h-48 relative my-3 pt-6 flex items-end justify-between gap-2 sm:gap-2.5">
+        <div className="h-40 sm:h-44 relative my-3 pt-5 flex items-end justify-between gap-2 sm:gap-2.5">
           {bars.map((fillPercent, index) => {
             const isHovered = hoveredIndex === index;
 
@@ -186,7 +258,7 @@ function HoursSavedCard() {
                 </AnimatePresence>
 
                 {/* Stadium Track (Outer Pill Housing) */}
-                <div className="w-full flex-1 max-h-[145px] sm:max-h-[155px] rounded-full bg-[#EBF1FA]/80 border border-slate-200/50 p-1 flex flex-col justify-end overflow-hidden transition-[background-color,border-color,transform] duration-200 group-hover/bar:bg-[#E2ECF8] group-hover/bar:border-blue-300/70 group-hover/bar:-translate-y-0.5 shadow-[inset_0_1px_3px_rgba(0,0,0,0.03)]">
+                <div className="w-full flex-1 max-h-[140px] sm:max-h-[150px] rounded-full bg-[#EBF1FA]/80 border border-slate-200/50 p-1 flex flex-col justify-end overflow-hidden transition-[background-color,border-color,transform] duration-200 group-hover/bar:bg-[#E2ECF8] group-hover/bar:border-blue-300/70 group-hover/bar:-translate-y-0.5 shadow-[inset_0_1px_3px_rgba(0,0,0,0.03)]">
                   {/* Filled Inner Pill */}
                   <motion.div
                     initial={false}
@@ -237,9 +309,6 @@ function HoursSavedCard() {
 
 export default function TimelineFeatureDeck() {
   const { t } = useLang();
-  const [orbState, setOrbState] = useState<'idle' | 'thinking'>('thinking');
-  const [copied, setCopied] = useState(false);
-  const [activeMode, setActiveMode] = useState(1);
 
   const heading = SERVICES.heading;
 
@@ -252,7 +321,7 @@ export default function TimelineFeatureDeck() {
           <Reveal y={24}>
             <h2 className="text-h2 lg:text-h2-lg text-ink font-medium text-balance">
               {t(heading.lead)}{' '}
-              <span className="font-instrument italic font-normal bg-gradient-to-r from-[#418AC1] to-[#506DFD] bg-clip-text text-transparent inline-block pr-1">{t(heading.accent)}</span>
+              <span className="bg-gradient-to-r from-[#418AC1] to-[#506DFD] bg-clip-text text-transparent inline-block">{t(heading.accent)}</span>
             </h2>
           </Reveal>
           <Reveal delay={0.12} y={16}>
@@ -272,109 +341,10 @@ export default function TimelineFeatureDeck() {
             <MinimalistMotionStage />
           </ImageReveal>
 
-          {/* Right Side Column: Standalone Transparent Glassy Companion Cards (Span 4) */}
+          {/* Right Side Column: Agents at work + Hours saved chart (Span 4) */}
           <ImageReveal delay={0.25} y={28} className="lg:col-span-4 flex flex-col gap-7 lg:gap-8 justify-between">
-
-            {/* Side Card 1: AI agent */}
-            <div className="bg-[#F8FAFD] rounded-[32px] p-7 sm:p-8 border border-slate-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between hover:shadow-[0_12px_36px_rgba(0,85,255,0.08)] hover:border-blue-200 transition-[box-shadow,border-color] duration-300 flex-1 relative overflow-hidden group min-h-[380px]">
-
-              <div className="relative z-10">
-                {/* Header Title with Tilted Copy Chip */}
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <h3 className="text-h3 font-medium text-ink">
-                    {t(DECK.agent.title)}{' '}
-                    <span className="font-editorial italic font-normal text-accent">{t(DECK.agent.accent)}</span>
-                    {t(DECK.agent.suffix) ? ` ${t(DECK.agent.suffix)}` : ''}
-                  </h3>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      navigator.clipboard.writeText(`https://${DECK.agent.chip}`);
-                      setCopied(true);
-                      setTimeout(() => setCopied(false), 2000);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#F0F5FF] hover:bg-[#E5EFFF] border border-[#BFDBFE] text-accent shadow-[0_1px_4px_rgba(0,85,255,0.08)] rotate-[6deg] hover:rotate-0 enabled:active:scale-[0.96] transition-[transform,background-color,border-color,box-shadow] duration-200 cursor-pointer select-none group/copy"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-accent stroke-[2.2]" />
-                    <span className="font-mono text-[11px] font-medium tracking-tight">{DECK.agent.chip}</span>
-                    <span className="text-[10px] font-sans font-medium text-blue-500/80 group-hover/copy:text-accent transition-colors ml-0.5">
-                      {copied ? t(DECK.agent.copied) : t(DECK.agent.copy)}
-                    </span>
-                  </button>
-                </div>
-
-                {/* Subtitle */}
-                <p className="text-xs sm:text-[13.5px] text-ink-tertiary leading-relaxed mt-2 text-pretty">
-                  {t(DECK.agent.sub)}
-                </p>
-
-                {/* Segmented Control Pill Bar (Clean 3-column grid), one button per use case */}
-                <div className="w-full grid grid-cols-3 gap-1 p-1 bg-[#EEF2F8] rounded-2xl border border-slate-200/60 mt-4 relative">
-                  {USE_CASES.tabs.map((useCase, index) => {
-                    const mode = AGENT_MODES[index];
-                    const active = activeMode === index;
-                    return (
-                      <button
-                        key={index}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => {
-                          setActiveMode(index);
-                          setOrbState(mode.orbState);
-                        }}
-                        className={`group/tab relative z-10 flex items-center justify-center gap-1.5 py-2 px-1 rounded-xl text-xs border border-transparent transition-[color,transform] duration-150 cursor-pointer enabled:active:scale-[0.96] select-none ${
-                          active ? 'text-ink font-medium' : 'text-ink-tertiary hover:text-ink'
-                        }`}
-                      >
-                        {/* Sliding selected pill: shared layoutId keeps the spring between tabs */}
-                        {active && (
-                          <motion.div
-                            layoutId="activeVelieModePill"
-                            transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                            className="absolute inset-0 -z-10 rounded-xl bg-white shadow-[0_1px_3px_rgba(0,0,0,0.08),0_0_0_1px_rgba(10,13,20,0.06)]"
-                          />
-                        )}
-                        {mode.icon(active)}
-                        <span className="text-center leading-tight">{t(useCase.name)}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Interactive Liquid Glass Orb Showcase Stage with Soft Atmospheric Aura */}
-              <div className="relative w-full h-[180px] sm:h-[195px] my-3 flex items-center justify-center group/orb transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200">
-                {/* Soft Radial Ambient Aura & Grounding Shadow */}
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,85,255,0.12)_0%,rgba(99,102,241,0.05)_45%,transparent_70%)] pointer-events-none" />
-                <div className="absolute bottom-2 w-32 h-6 bg-blue-500/10 blur-xl rounded-full pointer-events-none" />
-
-                {/* Liquid Glass Orb Canvas */}
-                <LiquidOrb
-                  state={orbState}
-                  onStateChange={setOrbState}
-                  interactive={true}
-                  className="w-full h-full"
-                />
-              </div>
-
-              {/* Active use case line */}
-              <p className="relative z-10 min-h-[2.75rem] text-body-sm text-ink-secondary text-pretty text-center -mt-1">
-                {t(USE_CASES.tabs[activeMode].line)}
-              </p>
-
-              {/* Bottom Footer Description with Faint Divider */}
-              <div className="relative z-10 pt-4 border-t border-slate-200/60 mt-auto">
-                <p className="text-body-sm text-ink-tertiary max-w-[62ch] text-pretty">
-                  <strong className="font-semibold text-ink">{t(DECK.agent.handoffLead)}</strong>
-                  <span>{t(DECK.agent.handoffRest)}</span>
-                </p>
-              </div>
-            </div>
-
-            {/* Side Card 2: Hours saved chart */}
+            <AgentsAtWorkCard />
             <HoursSavedCard />
-
           </ImageReveal>
 
         </div>

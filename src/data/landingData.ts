@@ -929,6 +929,54 @@ export const DECK = {
     },
   },
 
+  // Agent activity feed card (replaces the old orb agent card above Hours saved).
+  feed: {
+    title: { en: '4 agents at work', id: '4 agent aktif' },
+    live: { en: 'Live', id: 'Aktif' },
+    items: [
+      {
+        time: '09:18',
+        initials: 'SA',
+        agent: { en: 'Sales Agent', id: 'Sales Agent' },
+        action: { en: 'Qualified 14 leads', id: 'Menyaring 14 prospek' },
+        tool: 'WhatsApp',
+        icon: '/logos/whatsapp.svg',
+        color: '#16A34A',
+        status: { en: 'Done', id: 'Selesai' },
+      },
+      {
+        time: '09:11',
+        initials: 'OA',
+        agent: { en: 'Ops Agent', id: 'Ops Agent' },
+        action: { en: 'Synced 28 orders', id: 'Sinkron 28 pesanan' },
+        tool: 'Sheets',
+        icon: '/logos/googlesheets.svg',
+        color: '#059669',
+        status: { en: 'Done', id: 'Selesai' },
+      },
+      {
+        time: '09:05',
+        initials: 'QA',
+        agent: { en: 'Quote Agent', id: 'Quote Agent' },
+        action: { en: 'Drafted 6 quotes', id: 'Susun 6 penawaran' },
+        tool: 'Gmail',
+        icon: '/logos/gmail.svg',
+        color: '#EA4335',
+        status: { en: 'Sent', id: 'Terkirim' },
+      },
+      {
+        time: '09:02',
+        initials: 'CS',
+        agent: { en: 'Support Agent', id: 'Support Agent' },
+        action: { en: 'Routed 2 hand-offs', id: 'Teruskan 2 eskalasi' },
+        tool: 'Slack',
+        icon: '/logos/slack.svg',
+        color: '#4F46E5',
+        status: { en: 'Done', id: 'Selesai' },
+      },
+    ],
+  },
+
   // Chart card. Totals shown big are computed from each set.
   chart: {
     title: { en: 'Hours saved', id: 'Jam dihemat' },

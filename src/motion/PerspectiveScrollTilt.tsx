@@ -51,20 +51,22 @@ export default function PerspectiveScrollTilt({
           scale: initialScale,
           y: initialY,
           transformOrigin: '50% 0%',
-          transformStyle: 'preserve-3d',
-          force3D: true,
         },
         {
           rotateX: 0,
           scale: 1,
           y: 0,
           ease: 'power2.out',
-          force3D: true,
           scrollTrigger: {
             trigger: container,
             start,
             end,
             scrub,
+            onUpdate: (self) => {
+              if (self.progress >= 0.999) {
+                gsap.set(card, { clearProps: 'transform' });
+              }
+            },
           },
         }
       );
@@ -84,9 +86,7 @@ export default function PerspectiveScrollTilt({
       <div
         ref={cardRef}
         style={{
-          transformStyle: 'preserve-3d',
           transformOrigin: '50% 0%',
-          willChange: 'transform',
         }}
         className="w-full h-full"
       >

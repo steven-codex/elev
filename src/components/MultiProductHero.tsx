@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { Reveal, ImageReveal, LoopReplayButton, useLoopPlayback, usePrefersReducedMotion } from '../motion';
 import { useLang } from '../i18n';
-import { HERO, SERVICES, SITE, TOOLS } from '../data/landingData';
+import { HERO, SERVICES, SITE } from '../data/landingData';
 
 // Dock tab id -> index in SERVICES.items (dock order and icons stay in the component).
 const TAB_SERVICE = { velie: 0, payments: 1, notetaker: 2, scheduling: 3 } as const;
@@ -22,24 +22,15 @@ const SYNC_BADGE_STYLES = [
   'bg-blue-50 text-accent border-blue-200/80',
   'bg-purple-50 text-purple-700 border-purple-200/80',
 ];
-// Inline icons for the tools that have one. Any other tool gets a neutral dot.
-const TOOL_ICONS: Record<string, ReactNode> = {
-  HubSpot: (
-    <svg className="w-4 h-4 text-[#FF7A59]" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M18.8 10.4V7.3L15.7 8.9v3.1l3.1-1.6zm-4.7 2.4V9.7L11 11.3v3.1l3.1-1.6zm-4.7 2.4V12.1L6.3 13.7v3.1l3.1-1.6zM22 12c0 5.5-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2s10 4.5 10 10z" />
-    </svg>
-  ),
-  Notion: (
-    <svg className="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M4.459 4.208c.746.606 1.026.56 2.428.466l11.082-.746c.326 0 .093-.326-.047-.42C16.894 2.622 15.682 2 13.91 2c-1.352 0-2.427.326-4.664.886l-4.79 1.322zm.326 3.03v12.72c0 .886.42 1.398 1.445 1.49l11.782.747c.885.047 1.444-.373 1.444-1.398V7.985c0-.84-.373-1.306-1.258-1.353l-12.062-.746c-.886-.047-1.351.42-1.351 1.352z" />
-    </svg>
-  ),
-};
-// The marquee loops by translating half its width, so the list is rendered twice.
-const MARQUEE_PILLS = [...TOOLS.items, ...TOOLS.items].map((name) => ({
-  name,
-  icon: TOOL_ICONS[name] ?? <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />,
-}));
+
+// Orbital tool nodes placed along concentric radar rings (dx/dy relative to hub center).
+const RADAR_TOOLS = [
+  { name: 'Gemini', icon: '/logos/googlegemini.svg', color: '#6366F1', dx: -63, dy: 25 },
+  { name: 'Claude', icon: '/logos/anthropic.svg', color: '#D97757', dx: -5, dy: 68 },
+  { name: 'WhatsApp', icon: '/logos/whatsapp.svg', color: '#16A34A', dx: -72, dy: 75 },
+  { name: 'OpenAI', icon: '/logos/openai.svg', color: '#0A0D14', dx: 72, dy: 75 },
+  { name: 'n8n', icon: '/logos/n8n.svg', color: '#EA4B71', dx: 99, dy: 32 },
+];
 
 export default function MultiProductHero() {
   const { t } = useLang();
@@ -163,7 +154,7 @@ export default function MultiProductHero() {
           <Reveal delay={0} y={12} duration={0.5} blur={4}>
             <h1 className="text-display lg:text-display-lg font-medium text-ink text-balance">
               {t(HERO.h1Lead)} <br className="hidden sm:inline" />
-              <span className="font-instrument italic font-normal bg-gradient-to-r from-[#418AC1] to-[#506DFD] bg-clip-text text-transparent inline-block pr-1">{t(HERO.h1Accent)}</span>
+              <span className="bg-gradient-to-r from-[#418AC1] to-[#506DFD] bg-clip-text text-transparent inline-block">{t(HERO.h1Accent)}</span>
             </h1>
           </Reveal>
           
@@ -697,77 +688,67 @@ export default function MultiProductHero() {
               </div>
             </div>
 
-            {/* Card 3: connected tool stack. Tracks bleed to the card edges. */}
+            {/* Card 3: connected tool stack (concentric radar hub in light Newseed style). */}
             <div className="group rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-7 overflow-hidden flex flex-col justify-between min-h-[360px] shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-shadow duration-300 relative">
-              
-              {/* Header */}
-              <div className="text-left mb-4 relative z-10">
+              {/* Concentric radar arc + glowing Newseed hub */}
+              <div
+                className="relative -mx-6 -mt-6 sm:-mx-7 sm:-mt-7 mb-5 flex-1 min-h-[232px] bg-gradient-to-b from-[#F8FAFD] via-[#FAFBFD] to-white overflow-hidden pointer-events-none select-none"
+                aria-hidden="true"
+              >
+                {/* Concentric orbital rings anchored at the hub center */}
+                <div className="absolute left-1/2 bottom-[42px] -translate-x-1/2 translate-y-1/2 w-[136px] h-[136px] rounded-full border border-slate-200/80" />
+                <div className="absolute left-1/2 bottom-[42px] -translate-x-1/2 translate-y-1/2 w-[208px] h-[208px] rounded-full border border-slate-200/65" />
+                <div className="absolute left-1/2 bottom-[42px] -translate-x-1/2 translate-y-1/2 w-[288px] h-[288px] rounded-full border border-slate-200/45" />
+
+                {/* Subtle Electric Blue ambient glow behind hub */}
+                <div className="absolute left-1/2 bottom-[42px] -translate-x-1/2 translate-y-1/2 w-40 h-40 rounded-full bg-[radial-gradient(circle,rgba(0,85,255,0.16)_0%,rgba(59,130,246,0.06)_50%,transparent_72%)]" />
+
+                {/* Bottom edge fade so lower rings blend softly into white card */}
+                <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white via-white/80 to-transparent z-10" />
+
+                {/* Circular tool nodes along the rings */}
+                {RADAR_TOOLS.map((tool) => (
+                  <div
+                    key={tool.name}
+                    style={{
+                      left: `calc(50% + ${tool.dx}px)`,
+                      bottom: `${42 + tool.dy}px`,
+                    }}
+                    className="absolute -translate-x-1/2 translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white border border-slate-200/85 shadow-[0_6px_18px_rgba(15,23,42,0.07),0_1px_3px_rgba(0,0,0,0.04)] flex items-center justify-center"
+                  >
+                    <span
+                      className="w-4.5 h-4.5"
+                      style={{
+                        backgroundColor: tool.color,
+                        maskImage: `url(${tool.icon})`,
+                        WebkitMaskImage: `url(${tool.icon})`,
+                        maskSize: 'contain',
+                        WebkitMaskSize: 'contain',
+                        maskRepeat: 'no-repeat',
+                        WebkitMaskRepeat: 'no-repeat',
+                        maskPosition: 'center',
+                        WebkitMaskPosition: 'center',
+                      }}
+                    />
+                  </div>
+                ))}
+
+                {/* Center glowing Newseed hub */}
+                <div className="absolute left-1/2 bottom-[42px] -translate-x-1/2 translate-y-1/2 z-20 w-14 h-14 rounded-full bg-gradient-to-br from-[#3B82F6] via-[#2563EB] to-[#0055FF] ring-4 ring-blue-100/85 shadow-[0_10px_28px_rgba(0,85,255,0.38),0_0_24px_rgba(59,130,246,0.28),inset_0_1px_0_rgba(255,255,255,0.4)] flex items-center justify-center text-white">
+                  <svg viewBox="0 0 18 10" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round">
+                    <path d="M5.2 2a3 3 0 1 0 0 6c2 0 3.4-6 5.6-6a3 3 0 1 1 0 6c-2.2 0-3.6-6-5.6-6Z" />
+                  </svg>
+                </div>
+              </div>
+
+              {/* Footer Title & Copy */}
+              <div className="text-left relative z-20">
                 <h3 className="text-lg font-medium text-ink">
                   {t(HERO.bento.stack.title)}
                 </h3>
                 <p className="text-xs sm:text-sm text-ink-tertiary mt-1 leading-relaxed text-pretty">
                   {t(HERO.bento.stack.body)}
                 </p>
-              </div>
-
-              {/* Sliding Integration Tracks Container */}
-              <div className="relative z-10 flex-1 flex flex-col justify-center gap-3 py-2 -mx-6 sm:-mx-7 overflow-hidden">
-                
-                {/* Edge Fade Gradients */}
-                <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-white to-transparent z-20 pointer-events-none" />
-                <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white to-transparent z-20 pointer-events-none" />
-
-                {/* Track 1: Sliding Left */}
-                <div className="w-full overflow-hidden">
-                  <div key={stageLoop.round} className="flex gap-2.5 w-max animate-marquee loop-limited hover:[animation-play-state:paused] py-1">
-                    {MARQUEE_PILLS.map((pill, i) => (
-                      <div
-                        key={`${pill.name}-${i}`}
-                        style={{ animationDelay: `${(i % 6) * 0.7}s` }}
-                        className="animate-gooey-border flex items-center gap-2 px-3 py-2 bg-white border border-blue-200/80 shadow-[0_3px_12px_rgba(0,85,255,0.05)] hover:border-blue-400 hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer shrink-0 active:scale-[0.96]"
-                      >
-                        <div className="w-5 h-5 rounded-md bg-slate-50 flex items-center justify-center shrink-0">
-                          {pill.icon}
-                        </div>
-                        <span className="text-xs font-normal text-ink tracking-tight whitespace-nowrap">
-                          {pill.name}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Track 2: Sliding Right */}
-                <div className="w-full overflow-hidden">
-                  <div key={`${stageLoop.round}-rev`} className="flex gap-2.5 w-max animate-marquee-reverse loop-limited hover:[animation-play-state:paused] py-1">
-                    {MARQUEE_PILLS.map((pill, i) => (
-                      <div
-                        key={`${pill.name}-r2-${i}`}
-                        style={{ animationDelay: `${(i % 6) * 0.7}s` }}
-                        className="animate-gooey-border flex items-center gap-2 px-3 py-2 bg-white border border-blue-200/80 shadow-[0_3px_12px_rgba(0,85,255,0.05)] hover:border-blue-400 hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer shrink-0 active:scale-[0.96]"
-                      >
-                        <div className="w-5 h-5 rounded-md bg-slate-50 flex items-center justify-center shrink-0">
-                          {pill.icon}
-                        </div>
-                        <span className="text-xs font-normal text-ink tracking-tight whitespace-nowrap">
-                          {pill.name}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Bottom Wide Pill (+ 50+ more integrations) */}
-                <motion.div
-                  style={{ animationDelay: '2.5s' }}
-                  whileHover={{ scale: 1.02, y: -1 }}
-                  whileTap={{ scale: 0.96 }}
-                  className="animate-gooey-border self-center py-2.5 px-4 bg-blue-50/80 hover:bg-blue-100/90 text-accent text-xs font-medium border border-blue-200/80 flex items-center justify-center gap-1.5 shadow-[0_4px_16px_rgba(0,85,255,0.06)] transition-colors duration-200 cursor-pointer mt-1"
-                >
-                  <span className="text-sm leading-none font-normal">+</span>
-                  <span className="tabular-nums font-normal">{t(HERO.bento.stack.wide)}</span>
-                </motion.div>
-
               </div>
             </div>
 

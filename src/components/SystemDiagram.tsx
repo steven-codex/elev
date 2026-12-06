@@ -43,7 +43,7 @@ export default function SystemDiagram() {
           <Reveal y={24}>
             <h2 className="text-h2 lg:text-h2-lg text-ink font-medium text-balance">
               {t(SYSTEM.heading.lead)}{' '}
-              <span className="font-instrument italic font-normal bg-gradient-to-r from-[#418AC1] to-[#506DFD] bg-clip-text text-transparent inline-block pr-1">
+              <span className="bg-gradient-to-r from-[#418AC1] to-[#506DFD] bg-clip-text text-transparent inline-block">
                 {t(SYSTEM.heading.accent)}
               </span>
             </h2>

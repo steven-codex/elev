@@ -52,7 +52,7 @@ export default function Footer() {
 
               <h2 className="text-h2 lg:text-h2-lg text-white font-medium text-balance">
                 {t(FOOTER.heading.lead)} <br />
-                <span className="font-instrument italic font-normal bg-gradient-to-r from-[#418AC1] to-[#506DFD] bg-clip-text text-transparent inline-block pr-1">
+                <span className="bg-gradient-to-r from-[#418AC1] to-[#506DFD] bg-clip-text text-transparent inline-block">
                   {t(FOOTER.heading.accent)}
                 </span>
               </h2>
